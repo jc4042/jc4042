@@ -2,12 +2,15 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://tally.so; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://tally.so; connect-src 'self' https://tally.so; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JC 40 42</title>
 <meta name="claude:search" content="Einseitige Event-Website für den Lauf JC 40 42 am 20. März 2027 im Raum München. Oben ein großer Countdown neben dem runden Logo, darunter Fakten, Anmeldung und die Geschichte mit einer kleinen Fotoleiste. Gestaltet minimalistisch in Schwarz, Weiß und Grau wie ein Sportplakat.">
 <meta name="description" content="JC 40 42: Vor dem 40er die vollen 42 km. Ein kostenloser, privat organisierter Marathon für alle am 20.03.2027 im Raum München.">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <nav>
@@ -63,7 +66,7 @@
     <div>
       <p class="kicker">Anmeldung</p>
       <h2>Sei am Start.</h2>
-      <p style="margin-top:18px">Melde dich kostenlos an. Wir halten dich per E-Mail zu Strecke und Startzeit auf dem Laufenden.</p>
+      <p class="mt">Melde dich kostenlos an. Wir halten dich per E-Mail zu Strecke und Startzeit auf dem Laufenden.</p>
       <p>Fragen? Schreib uns an <a href="mailto:jc4042@outlook.com">jc4042@outlook.com</a></p>
     </div>
     <div class="card">
@@ -148,52 +151,8 @@
 
 <!--
   PFLEGE: Texte stehen direkt hier im HTML, das Design in style.css.
-  Anmeldeformular: Tally-ID unten bei TALLY_ID. Ergebnisse: in ergebnisse.html.
+  Countdown und Anmeldeformular (TALLY_ID): main.js. Ergebnisse: ergebnisse.js.
 -->
-<script>
-{
-  /* ===== EINSTELLUNGEN ===== */
-  const TALLY_ID = "jeM5OY";                    // Formular auf tally.so/r/jeM5OY
-  const RENNTAG = new Date(2027, 2, 20, 0, 0, 0); // 20. März 2027 (Monat 2 = März). Startzeit eintragen, sobald sie feststeht.
-
-  /* Countdown */
-  const $ = id => document.getElementById(id), pad = n => String(n).padStart(2, '0');
-  const tick = () => {
-    const ms = RENNTAG - new Date();
-    if (ms <= 0) { $('cd-d').textContent = '42'; $('cd-label').textContent = 'Heute wird gelaufen'; document.querySelector('.clock').hidden = true; return; }
-    $('cd-d').textContent = Math.floor(ms / 864e5);
-    $('cd-label').textContent = Math.floor(ms / 864e5) === 1 ? 'Tag bis zum Start' : 'Tage bis zum Start';
-    $('cd-h').textContent = pad(Math.floor(ms / 36e5) % 24);
-    $('cd-m').textContent = pad(Math.floor(ms / 6e4) % 60);
-    $('cd-s').textContent = pad(Math.floor(ms / 1e3) % 60);
-  };
-  tick(); setInterval(tick, 1000);
-
-  /* Anmeldeformular aufklappen */
-  const btn = $('signup'), panel = $('form-panel');
-  let loaded = false;
-  btn.addEventListener('click', () => {
-    const open = panel.hidden;
-    panel.hidden = !open;
-    btn.setAttribute('aria-expanded', open);
-    btn.textContent = open ? 'Formular schließen' : 'Jetzt anmelden';
-    if (open && !loaded) {
-      loaded = true;
-      const f = document.createElement('iframe');
-      f.src = 'https://tally.so/embed/' + TALLY_ID + '?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1';
-      f.title = 'Anmeldung JC4042'; f.width = '100%'; f.height = '520';
-      $('form-slot').append(f);
-      const sc = document.createElement('script'); sc.src = 'https://tally.so/widgets/embed.js'; document.body.append(sc);
-    }
-    if (open) panel.scrollIntoView({behavior: 'smooth', block: 'start'});
-  });
-
-  /* Impressum / Datenschutz aufklappen */
-  const openLegal = () => { const d = /^#(impressum|datenschutz)$/.test(location.hash) && $(location.hash.slice(1)); if (d) d.open = true; };
-  addEventListener('hashchange', openLegal); openLegal();
-  for (const a of document.querySelectorAll('a[href$="#impressum"],a[href$="#datenschutz"]'))
-    a.addEventListener('click', () => { $(a.getAttribute('href').split('#')[1]).open = true; });
-}
-</script>
+<script src="main.js?v=5"></script>
 </body>
 </html>

@@ -8,6 +8,10 @@ Vor dem 40er die vollen 42 km. Kostenloser Lauf am **20. März 2027** im Raum M�
 
 ## Website pflegen
 - Texte der Startseite stehen in `index.html`, das Design in `style.css`. Auf GitHub die Datei öffnen, Stift-Symbol, Text ändern, „Commit changes“. Nach ca. 1 Minute ist die Änderung online.
-- Anmeldeformular: Tally, Formular-ID unten in `index.html` bei `TALLY_ID`.
-- Ergebnisse nach dem Lauf: in `ergebnisse.html` unten bei `ERGEBNISSE` eintragen (eine Zeile pro Person).
+- Anmeldeformular und Countdown: `main.js` (`TALLY_ID`, `RENNTAG`).
+- Ergebnisse nach dem Lauf: in `ergebnisse.js` bei `ERGEBNISSE` eintragen (eine Zeile pro Person).
 - Bilder liegen in `img/`, Logo `logo.jpg`, Schriften lokal in `fonts/`.
+
+## Sicherheit
+- Content Security Policy im `<head>` beider Seiten: erlaubt nur eigene Dateien und Tally. Neue externe Dienste müssen dort ergänzt werden, sonst blockiert der Browser sie.
+- Kein Inline-JavaScript und keine `style="..."`-Attribute verwenden (werden blockiert).
