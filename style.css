@@ -111,12 +111,13 @@ nav .btn:hover{color:var(--white)}
 .team li{background:var(--white);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
 .team li span{color:var(--soft);font-weight:400}
 /* Fotoleiste: Spaltenbreiten im Seitenverhältnis der Bilder, damit nichts abgeschnitten wird */
-.photos{display:grid;grid-template-columns:1.333fr .5625fr .5625fr .75fr 1.5fr;gap:10px;margin-top:clamp(36px,5vw,56px);max-width:900px;align-items:start}
+.photos{display:grid;grid-template-columns:1.333fr .5625fr .5625fr .75fr .9fr;gap:10px;margin-top:clamp(36px,5vw,56px);max-width:1000px;align-items:start}
 .photos figure{margin:0;border-radius:12px;overflow:hidden;background:#dcd8d0}
 .photos img{width:100%;height:auto;filter:grayscale(.35);transition:filter .3s}
 .photos figure:hover img{filter:none}
+.photos .crop img{aspect-ratio:.9;object-fit:cover;object-position:50% 30%}
 @media(max-width:900px){.why .wrap > .cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.photos{grid-template-columns:.5625fr .5625fr .75fr 1.5fr}.photos .wide{grid-column:1/-1}}
+@media(max-width:600px){.photos{grid-template-columns:.5625fr .5625fr .75fr .9fr}.photos .wide{grid-column:1/-1}}
 
 /* ---------- Ergebnisse ---------- */
 .page-head{background:var(--asphalt);color:var(--white);padding:clamp(28px,3.4vw,48px) var(--gut) clamp(48px,6vw,88px)}
