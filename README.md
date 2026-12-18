@@ -7,6 +7,7 @@ Vor dem 40er die vollen 42 km. Kostenloser Lauf am **20. März 2027** im Raum M�
 ✉️ jc4042@outlook.com
 
 ## Website pflegen
-- Alle Texte stehen in `index.html`. Auf GitHub die Datei öffnen, Stift-Symbol, Text ändern, „Commit changes“. Nach ca. 1 Minute ist die Änderung online.
+- Texte der Startseite stehen in `index.html`, das Design in `style.css`. Auf GitHub die Datei öffnen, Stift-Symbol, Text ändern, „Commit changes“. Nach ca. 1 Minute ist die Änderung online.
 - Anmeldeformular: Tally, Formular-ID unten in `index.html` bei `TALLY_ID`.
-- Logo: `logo.jpg`, Schriften lokal in `fonts/`.
+- Ergebnisse nach dem Lauf: in `ergebnisse.html` unten bei `ERGEBNISSE` eintragen (eine Zeile pro Person).
+- Bilder liegen in `img/`, Logo `logo.jpg`, Schriften lokal in `fonts/`.

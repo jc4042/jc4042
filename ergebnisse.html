@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ergebnisse JC 40 42</title>
+<meta name="claude:search" content="Ergebnisseite des Laufs JC 40 42 mit einer Tabelle aller Teilnehmenden, Platz, Name, Alter und Zeit. Vor dem Lauf zeigt sie einen Hinweis, dass die Liste nach dem Event erscheint. Gestaltet in Asphalt, Stein und Tartan-Rot wie die Hauptseite.">
+<meta name="description" content="Ergebnisse und Teilnehmende von JC 40 42, dem Marathon am 20.03.2027 im Raum München.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html#top"><img src="logo.jpg" alt="" width="40" height="40"><span>JC4042</span></a>
+    <ul>
+      <li class="opt"><a href="index.html#event">Event</a></li>
+      <li class="opt"><a href="index.html#warum">Warum?</a></li>
+      <li><a href="ergebnisse.html" aria-current="page">Ergebnisse</a></li>
+      <li><a class="btn" href="index.html#anmeldung">Anmelden</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="kicker">20. März 2027</p>
+    <h1>Ergebnisse</h1>
+    <p>Alle, die die 42 km gelaufen sind. Die Liste erscheint hier nach dem Lauf.</p>
+  </div>
+</header>
+
+<main class="band results">
+  <div class="wrap">
+    <div class="tools" id="tools" hidden>
+      <strong id="count"></strong>
+      <input id="q" type="search" placeholder="Name suchen" aria-label="Name suchen">
+    </div>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>Platz</th><th>Name</th><th>Alter</th><th>Zeit</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty">
+        <p class="display">Noch ist niemand im Ziel.</p>
+        <p>Die Ergebnisliste veröffentlichen wir nach dem Lauf am 20. März 2027. Bis dahin: anmelden und mitlaufen.</p>
+        <a class="btn" href="index.html#anmeldung">Jetzt anmelden</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html#top"><img src="logo.jpg" alt="" width="40" height="40"><span>JC4042</span></a>
+      <div class="links"><a href="https://www.instagram.com/jc40.42/" target="_blank" rel="noopener">Instagram</a><a href="mailto:jc4042@outlook.com">jc4042@outlook.com</a><a href="index.html#impressum">Impressum</a><a href="index.html#datenschutz">Datenschutz</a></div>
+    </div>
+    
+    <p class="copy">© 2027 JC4042 · Privat organisierter Lauf im Raum München</p>
+  </div>
+</footer>
+
+<script>
+{
+  /* ===== ERGEBNISSE nach dem Lauf hier eintragen =====
+     Eine Zeile pro Person, z. B.:
+     { platz: 1, name: "Vorname Nachname", alter: 39, zeit: "3:59:12" },
+  */
+  const ERGEBNISSE = [
+  ];
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const draw = q => {
+    const list = ERGEBNISSE.filter(r => r.name.toLowerCase().includes(q.toLowerCase()));
+    $('rows').innerHTML = list.map(r => `<tr><td class="pos" data-l="Platz">${esc(r.platz)}</td><td data-l="Name">${esc(r.name)}</td><td data-l="Alter">${esc(r.alter)}</td><td data-l="Zeit">${esc(r.zeit)}</td></tr>`).join('');
+  };
+  if (ERGEBNISSE.length) {
+    $('empty').hidden = true; $('tools').hidden = false;
+    $('count').textContent = ERGEBNISSE.length + ' im Ziel';
+    $('q').addEventListener('input', e => draw(e.target.value));
+    draw('');
+  } else {
+    $('rows').innerHTML = Array.from({length: 3}, () => '<tr class="ghost-rows"><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td></tr>').join('');
+    document.querySelector('table').classList.remove('stack');
+  }
+}
+</script>
+</body>
+</html>
