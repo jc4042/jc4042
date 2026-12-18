@@ -97,7 +97,7 @@ footer a{color:#e6e6e6}
 <body>
 <nav>
   <b>JC4042</b>
-  <div><a class="hide" href="#event">Event</a><a class="hide" href="#story">Geschichte</a><a class="btn" href="#anmeldung">Anmelden</a></div>
+  <div><a class="hide" href="#event">Event</a><a class="hide" href="#story">Warum?</a><a class="btn" href="#anmeldung">Anmelden</a></div>
 </nav>
 
 <header class="hero band">
@@ -162,7 +162,6 @@ footer a{color:#e6e6e6}
     <div class="form-box">
       <div id="form-slot"></div>
       <p class="hint"><b>Deine Daten sind sicher.</b> Wir nutzen sie nur, um den Lauf zu organisieren und dich über das Event zu informieren. Wir geben nichts weiter und löschen alle Anmeldedaten nach dem Event. Unter 16? Dann bitte zusammen mit deinen Eltern anmelden. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
-      <p class="hint">Formular lädt nicht? <a id="form-link" href="#" target="_blank" rel="noopener">Hier im neuen Tab öffnen</a></p>
     </div>
   </div>
 </section>
@@ -176,13 +175,15 @@ footer a{color:#e6e6e6}
     <details id="impressum"><summary>Impressum</summary>
       <p>Angaben gemäß § 5 DDG und § 18 MStV<br>
       JC4042, privat organisiertes Laufevent<br>
-      <!-- IMPRESSUM: Vor- und Nachname sowie ladungsfähige Anschrift einer verantwortlichen Person hier eintragen -->
+      Verantwortlich: Christoph Preis<br>
+      Perlacher Straße 68D<br>
+      81539 München<br>
       E-Mail: <a href="mailto:jc4042@outlook.com">jc4042@outlook.com</a></p>
     </details>
     <details id="datenschutz"><summary>Datenschutz</summary>
       <div class="policy">
         <h3>1. Verantwortlich</h3>
-        <p>Verantwortlich für die Datenverarbeitung ist das Organisationsteam von JC4042 (siehe Impressum). Kontakt: <a href="mailto:jc4042@outlook.com">jc4042@outlook.com</a></p>
+        <p>Verantwortlich für die Datenverarbeitung ist Christoph Preis, Perlacher Straße 68D, 81539 München, für das Organisationsteam von JC4042. Kontakt: <a href="mailto:jc4042@outlook.com">jc4042@outlook.com</a></p>
         <h3>2. Unser Versprechen</h3>
         <p>Wir sind vier Freunde, kein Unternehmen. Wir verwenden deine Daten ausschließlich für die Organisation von JC4042, verkaufen oder teilen sie nicht und löschen alle Anmeldedaten nach dem Event. Auf dieser Website gibt es keine Cookies, keine Werbung und kein Tracking.</p>
         <h3>3. Hosting</h3>
@@ -210,7 +211,6 @@ footer a{color:#e6e6e6}
   const TALLY_ID = "jeM5OY"; // Formular auf tally.so/r/jeM5OY
 
   const btn = document.getElementById('signup'), panel = document.getElementById('form-panel');
-  document.getElementById('form-link').href = 'https://tally.so/r/' + TALLY_ID;
   let loaded = false;
   btn.addEventListener('click', () => {
     const open = panel.hidden;
