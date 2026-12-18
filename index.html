@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JC 40 42</title>
-<meta name="claude:search" content="Einseitige Event-Website für den Lauf JC 40 42 am 20. März 2027 im Raum München. Oben ein großer Countdown über einer roten Laufbahn, darunter Fakten, Anmeldung, die Geschichte mit Teamfoto und eine Galerie. Gestaltet in Asphalt, Stein und Tartan-Rot wie ein modernes Sportplakat.">
+<meta name="claude:search" content="Einseitige Event-Website für den Lauf JC 40 42 am 20. März 2027 im Raum München. Oben ein großer Countdown neben dem runden Logo, darunter Fakten, Anmeldung und die Geschichte mit einer kleinen Fotoleiste. Gestaltet minimalistisch in Schwarz, Weiß und Grau wie ein Sportplakat.">
 <meta name="description" content="JC 40 42: Vor dem 40er die vollen 42 km. Ein kostenloser, privat organisierter Marathon für alle am 20.03.2027 im Raum München.">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="style.css">
@@ -25,28 +25,25 @@
 <!-- ===== 1 Countdown ===== -->
 <header class="hero" id="top">
   <div class="wrap">
-    <p class="meta"><b>Samstag, 20. März 2027</b><span>Raum München</span><span>42 km</span></p>
-    <p class="days" id="cd-d" aria-live="off">93</p>
-    <p class="days-label" id="cd-label">Tage bis zum Start</p>
-    <div class="clock" aria-label="Restzeit">
-      <div><strong id="cd-h">00</strong><span>Stunden</span></div>
-      <div><strong id="cd-m">00</strong><span>Minuten</span></div>
-      <div><strong id="cd-s">00</strong><span>Sekunden</span></div>
+    <div>
+      <p class="meta"><b>Samstag, 20. März 2027</b><span>Raum München</span><span>42 km</span></p>
+      <p class="days" id="cd-d">93</p>
+      <p class="days-label" id="cd-label">Tage bis zum Start</p>
+      <div class="clock" aria-label="Restzeit">
+        <div><strong id="cd-h">00</strong><span>Stunden</span></div>
+        <div><strong id="cd-m">00</strong><span>Minuten</span></div>
+        <div><strong id="cd-s">00</strong><span>Sekunden</span></div>
+      </div>
+      <h1>Vor dem 40er die vollen 42 km.</h1>
+      <p class="lead">Ein Marathon für alle, die sich selbst noch etwas beweisen wollen. Und du läufst mit.</p>
+      <div class="ctas"><a class="btn" href="#anmeldung">Jetzt anmelden</a><a class="btn ghost" href="#warum">Warum?</a></div>
     </div>
-    <h1>Vor dem 40er die vollen 42 km.</h1>
-    <p class="lead">Ein Marathon für alle, die sich selbst noch etwas beweisen wollen. Und du läufst mit.</p>
-    <div class="ctas"><a class="btn" href="#anmeldung">Jetzt anmelden</a><a class="btn ghost" href="#warum">Warum?</a></div>
+    <img class="logo" src="logo.jpg" width="800" height="800" alt="Logo JC4042: Läufer von hinten zwischen Olympiaturm und Frauenkirche">
   </div>
-  <svg class="track" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E2E20"/><stop offset="1" stop-color="#E2462E"/></linearGradient></defs>
-    <path d="M520 0 H920 L1540 220 H-100 Z" fill="url(#tg)"/>
-    <g stroke="#fff" stroke-opacity=".75" stroke-width="3"><line x1="520" y1="0" x2="-100" y2="220"/><line x1="587" y1="0" x2="173" y2="220"/><line x1="653" y1="0" x2="447" y2="220"/><line x1="720" y1="0" x2="720" y2="220"/><line x1="787" y1="0" x2="993" y2="220"/><line x1="853" y1="0" x2="1267" y2="220"/><line x1="920" y1="0" x2="1540" y2="220"/></g>
-    <path d="M470 18 H970" stroke="#fff" stroke-opacity=".9" stroke-width="4"/>
-  </svg>
 </header>
 
 <!-- ===== 2 Fakten ===== -->
-<section class="band" id="event">
+<section class="band facts" id="event">
   <div class="wrap">
     <p class="kicker">Das Event</p>
     <h2>Das Wichtigste auf einen Blick.</h2>
@@ -85,35 +82,29 @@
 <!-- ===== 4 Warum? ===== -->
 <section class="band why" id="warum">
   <div class="wrap">
-    <figure><img src="img/team-stadion.jpg" width="1448" height="1086" loading="lazy" alt="Die vier Organisatoren von JC4042 gemeinsam im Fußballstadion"></figure>
-    <div>
-      <p class="kicker">Warum?</p>
-      <h2>Ein Versprechen an sich selbst.</h2>
-      <p class="big">Vor seinem 40. Geburtstag will Josef einmal die vollen 42 km laufen.</p>
-      <p>JC für Josef Cerny, 40 für den Geburtstag, 42 für die Kilometer.</p>
-      <p>Aus einer Idee unter Freunden wird ein Lauf für alle. Für alle, die sich vor dem 30., 40. oder 50. noch einmal etwas beweisen wollen, und für alle, die einfach dabei sein möchten. Egal wie alt, egal wie schnell.</p>
-      <div class="ages" aria-label="Runde Geburtstage"><span>30</span><span>40</span><span>50</span></div>
-      <p>Das Event ist privat organisiert und ohne Startgebühr.</p>
-      <ul class="team">
-        <li>Josef Cerny <span>· der Grund für alles</span></li>
-        <li>Max Preis</li><li>Stefan Preis</li><li>Christoph Preis</li>
-      </ul>
+    <div class="cols">
+      <div>
+        <p class="kicker">Warum?</p>
+        <h2>Ein Versprechen an sich selbst.</h2>
+        <p class="big">Vor seinem 40. Geburtstag will Josef einmal die vollen 42 km laufen.</p>
+      </div>
+      <div>
+        <p>JC für Josef Cerny, 40 für den Geburtstag, 42 für die Kilometer.</p>
+        <p>Aus einer Idee unter Freunden wird ein Lauf für alle. Für alle, die sich vor dem 30., 40. oder 50. noch einmal etwas beweisen wollen, und für alle, die einfach dabei sein möchten. Egal wie alt, egal wie schnell.</p>
+        <div class="ages" aria-label="Runde Geburtstage"><span>30</span><span>40</span><span>50</span></div>
+        <p>Das Event ist privat organisiert und ohne Startgebühr.</p>
+        <ul class="team">
+          <li>Josef Cerny <span>· der Grund für alles</span></li>
+          <li>Max Preis</li><li>Stefan Preis</li><li>Christoph Preis</li>
+        </ul>
+      </div>
     </div>
-  </div>
-</section>
-
-<!-- ===== 5 Galerie ===== -->
-<section class="band gallery" id="galerie">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="kicker">Galerie</p><h2>Auf dem Weg zu 42 km.</h2></div>
-      <p>Bei Wind, Nebel und Frost. Unser Training für den 20. März.</p>
-    </div>
-    <div class="grid">
-      <figure class="tall"><img src="img/training-14km.jpg" width="619" height="1100" loading="lazy" alt="Zwei Läufer mit Mützen bei einem 14-Kilometer-Lauf auf einem Feldweg im Winter"></figure>
-      <figure class="sq top"><img src="img/portrait-1.jpg" width="825" height="1100" loading="lazy" alt="Porträt eines Organisators am Abend in der Stadt"></figure>
-      <figure class="tall"><img src="img/training-21km.jpg" width="619" height="1100" loading="lazy" alt="Zwei Läufer nach 21 Kilometern an einem nebligen Morgen bei Hohenbrunn"></figure>
-      <figure class="sq top"><img src="img/portrait-2.jpg" width="1200" height="800" loading="lazy" alt="Porträt eines Organisators im schwarzen Laufshirt"></figure>
+    <div class="photos">
+      <figure class="wide"><img src="img/team-stadion.jpg" width="1448" height="1086" loading="lazy" alt="Die vier Organisatoren von JC4042 gemeinsam im Fußballstadion"></figure>
+      <figure><img src="img/training-21km.jpg" width="619" height="1100" loading="lazy" alt="Zwei Läufer nach 21 Kilometern an einem nebligen Morgen bei Hohenbrunn"></figure>
+      <figure><img src="img/training-14km.jpg" width="619" height="1100" loading="lazy" alt="Zwei Läufer bei einem 14-Kilometer-Lauf auf einem Feldweg im Winter"></figure>
+      <figure class="top"><img src="img/portrait-1.jpg" width="825" height="1100" loading="lazy" alt="Porträt eines Organisators am Abend in der Stadt"></figure>
+      <figure class="top"><img src="img/portrait-2.jpg" width="1200" height="800" loading="lazy" alt="Porträt eines Organisators im schwarzen Laufshirt"></figure>
     </div>
   </div>
 </section>
