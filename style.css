@@ -107,18 +107,18 @@ nav .btn:hover{color:var(--white)}
 @media(max-width:820px){.signup > .wrap:first-child{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Warum? (Text + kleine Fotoleiste) ---------- */
-.why{background:var(--stone)}
+.why{background:var(--white)}
 .why .wrap > .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
 .why .big{font-family:Saira,sans-serif;font-style:italic;font-weight:800;font-size:clamp(20px,2vw,26px);line-height:1.25;margin:18px 0 0;max-width:24ch}
 .ages{display:flex;gap:10px;margin:4px 0 22px}
 .ages span{font-family:Saira,sans-serif;font-style:italic;font-weight:900;font-size:22px;line-height:1;padding:9px 16px;border-radius:999px;border:2px solid var(--ink)}
 .ages span:nth-child(2){background:var(--ink);color:var(--white)}
 .team{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:0;list-style:none}
-.team li{background:var(--white);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.team li{background:#F1F1F2;border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
 .team li span{color:var(--soft);font-weight:400}
 /* Fotoleiste: Spaltenbreiten im Seitenverhältnis der Bilder, damit nichts abgeschnitten wird */
 .photos{display:grid;grid-template-columns:1.333fr .5625fr .5625fr .75fr .9fr;gap:10px;margin-top:clamp(36px,5vw,56px);max-width:1000px;align-items:start}
-.photos figure{margin:0;border-radius:12px;overflow:hidden;background:#dcd8d0}
+.photos figure{margin:0;border-radius:12px;overflow:hidden;background:#EDEDEE}
 .photos img{width:100%;height:auto;filter:grayscale(.35);transition:filter .3s}
 .photos figure:hover img{filter:none}
 .photos .crop img{aspect-ratio:.9;object-fit:cover;object-position:50% 30%}
