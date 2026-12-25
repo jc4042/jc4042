@@ -19,4 +19,4 @@ Vor dem 40er die vollen 42 km. Kostenloser Lauf am **20. März 2027** im Raum M�
 ## Distanz vorauswählen (Tally)
 Die Distanz-Karten öffnen das Formular mit vorausgewählter Distanz (`?distanz=...` im Embed-Link).
 Dafür im Tally-Formular ein Hidden Field `distanz` anlegen und es beim Dropdown „Distanz“ unter
-„Default answer“ auswählen. Die Optionen müssen exakt heißen: `Kinderlauf`, `10 km`, `21 km`, `42 km Marathon`.
+„Default answer“ auswählen. Die Optionen müssen exakt heißen: `KIDS`, `10 km`, `21 km`, `42 km`.

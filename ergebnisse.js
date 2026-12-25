@@ -1,6 +1,6 @@
 {
   /* ===== ERGEBNISSE nach dem Lauf hier eintragen =====
-     Eine Zeile pro Person. Distanz: "Kids", "10 km", "21 km" oder "42 km". Beispiel:
+     Eine Zeile pro Person. Distanz: "KIDS", "10 km", "21 km" oder "42 km". Beispiel:
      { platz: 1, name: "Vorname Nachname", alter: 39, distanz: "42 km", zeit: "3:59:12" },
   */
   const ERGEBNISSE = [
