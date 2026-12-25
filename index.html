@@ -9,7 +9,7 @@
 <meta name="claude:search" content="Einseitige Event-Website für den Lauf JC4042 am 20. März 2027 in München mit Distanzen für Kinder, 10, 21 und 42 km. Großer Countdown vor einem München-Panorama, Laufband, Zeitplan, Anmeldung, Streckenbereich. Funky Sportdesign mit Schwarz, Weiß und Neonfarben, ähnlich moderner Lauf- und Triathlon-Eventseiten.">
 <meta name="description" content="JC4042: Marathon in München am 20.03.2027. Kids, 10 km, 21 km und 42 km. Anmeldung offen, kostenfrei.">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <nav>
@@ -17,7 +17,6 @@
     <a class="brand" href="#top"><img src="logo.jpg" alt="" width="40" height="40"><span>JC4042</span></a>
     <ul>
       <li class="opt"><a href="#event">Event</a></li>
-      <li class="opt"><a href="#zeitplan">Zeitplan</a></li>
       <li class="opt"><a href="#strecke">Strecke</a></li>
       <li class="opt"><a href="#warum">Warum?</a></li>
       <li><a href="ergebnisse.html">Ergebnisse</a></li>
@@ -109,6 +108,7 @@
       <div><p class="kicker">Samstag, 20.03.2027</p><h2>Zeitplan.</h2></div>
     </div>
     <!-- ZEITPLAN: Uhrzeiten und Programmpunkte hier eintragen, sobald sie feststehen. -->
+    <div class="plan-grid">
     <div class="table-box">
       <p class="day-title">Renntag</p>
       <table>
@@ -120,6 +120,8 @@
           <tr><td class="time">wird bekannt gegeben</td><td>Start Marathon <span class="tag g">42</span></td></tr>
         </tbody>
       </table>
+    </div>
+    <figure class="plan-img"><img src="img/laeufer.jpg" width="1000" height="1250" loading="lazy" alt="Schwarz-weißes Foto: Läufer im harten Gegenlicht auf einer Straße"></figure>
     </div>
   </div>
 </section>
@@ -189,7 +191,7 @@
       </div>
     </details></div>
     <p class="copy">© 2027 JC4042 · Privat organisierter Lauf in München</p>
-    <p class="credit">Fotos: Nicolas Gormer und Mathias Reding auf <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+    <p class="credit">Fotos: Nicolas Gormer, Jeffrey Blum und Mathias Reding auf <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
   </div>
 </footer>
 
@@ -197,6 +199,6 @@
   PFLEGE: Texte stehen direkt hier im HTML, das Design in style.css.
   Countdown und Anmeldeformular (TALLY_ID): main.js. Ergebnisse: ergebnisse.js.
 -->
-<script src="main.js?v=11"></script>
+<script src="main.js?v=12"></script>
 </body>
 </html>

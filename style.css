@@ -99,6 +99,10 @@ nav .ig:hover{transform:rotate(-8deg) scale(1.08)}
 .plan{background:var(--paper)}
 .plan .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:28px}
 .plan .head p:not(.kicker){color:var(--soft);margin:0}
+.plan-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.plan-img{margin:0}
+.plan-img img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px}
+@media(max-width:900px){.plan-grid{grid-template-columns:minmax(0,1fr)}.plan-img img{aspect-ratio:16/10}}
 .table-box{background:var(--white);border-radius:24px;overflow:hidden;border:2px solid var(--black)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:16px 22px;border-bottom:1px solid var(--line)}
