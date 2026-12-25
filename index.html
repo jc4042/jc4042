@@ -9,7 +9,7 @@
 <meta name="claude:search" content="Einseitige Event-Website für den Lauf JC4042 am 20. März 2027 in München mit Distanzen für Kinder, 10, 21 und 42 km. Großer Countdown vor einem München-Panorama, Laufband, Zeitplan, Anmeldung, Streckenbereich. Funky Sportdesign mit Schwarz, Weiß und Neonfarben, ähnlich moderner Lauf- und Triathlon-Eventseiten.">
 <meta name="description" content="JC4042: Marathon in München am 20.03.2027. Kids, 10 km, 21 km und 42 km. Anmeldung offen, kostenfrei.">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <nav>
@@ -68,12 +68,12 @@
 <!-- ===== Distanzen ===== -->
 <section class="band dist" id="distanzen">
   <div class="wrap">
-        <h2>Deine Distanz</h2>
+    <h2>Deine Distanz</h2>
     <div class="dist-grid">
-      <div class="d"><small>Kinderlauf</small><b>Kids</b><span>Distanz wird bekannt gegeben</span></div>
-      <div class="d"><small>Lauf</small><b>10 km</b></div>
-      <div class="d"><small>Halbmarathon</small><b>21 km</b></div>
-      <div class="d"><small>Marathon</small><b>42 km</b></div>
+      <a class="d" href="#anmeldung" data-distanz="Kinderlauf"><small>Kinderlauf</small><b>Kids</b><span>Distanz wird bekannt gegeben</span><i>Anmelden →</i></a>
+      <a class="d" href="#anmeldung" data-distanz="10 km"><small>Lauf</small><b>10 km</b><i>Anmelden →</i></a>
+      <a class="d" href="#anmeldung" data-distanz="21 km"><small>Halbmarathon</small><b>21 km</b><i>Anmelden →</i></a>
+      <a class="d" href="#anmeldung" data-distanz="42 km Marathon"><small>Marathon</small><b>42 km</b><i>Anmelden →</i></a>
     </div>
       </div>
 </section>
@@ -199,6 +199,6 @@
   PFLEGE: Texte stehen direkt hier im HTML, das Design in style.css.
   Countdown und Anmeldeformular (TALLY_ID): main.js. Ergebnisse: ergebnisse.js.
 -->
-<script src="main.js?v=12"></script>
+<script src="main.js?v=13"></script>
 </body>
 </html>

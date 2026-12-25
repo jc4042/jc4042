@@ -16,24 +16,37 @@
   };
   tick(); setInterval(tick, 1000);
 
-  /* Anmeldeformular aufklappen */
+  /* Anmeldeformular aufklappen
+     Distanz-Karten öffnen das Formular mit vorausgewählter Distanz.
+     Dafür braucht das Tally-Formular ein Hidden Field "distanz", das beim
+     Dropdown "Distanz" als Default answer eingestellt ist. */
   const btn = $('signup'), panel = $('form-panel');
-  let loaded = false;
-  btn.addEventListener('click', () => {
-    const open = panel.hidden;
-    panel.hidden = !open;
-    btn.setAttribute('aria-expanded', open);
-    btn.textContent = open ? 'Formular schließen' : 'Jetzt anmelden';
-    if (open && !loaded) {
-      loaded = true;
-      const f = document.createElement('iframe');
-      f.src = 'https://tally.so/embed/' + TALLY_ID + '?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1';
-      f.title = 'Anmeldung JC4042'; f.width = '100%'; f.height = '520';
-      $('form-slot').append(f);
+  let frame = null;
+  const formUrl = d => 'https://tally.so/embed/' + TALLY_ID + '?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1' + (d ? '&distanz=' + encodeURIComponent(d) : '');
+  const openForm = (d) => {
+    panel.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    btn.textContent = 'Formular schließen';
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.src = formUrl(d);
+      frame.title = 'Anmeldung JC4042'; frame.width = '100%'; frame.height = '520';
+      $('form-slot').append(frame);
       const sc = document.createElement('script'); sc.src = 'https://tally.so/widgets/embed.js'; document.body.append(sc);
+    } else if (d) {
+      const f = $('form-slot').querySelector('iframe') || frame;
+      f.src = formUrl(d);
     }
-    if (open) panel.scrollIntoView({behavior: 'smooth', block: 'start'});
+    panel.scrollIntoView({behavior: 'smooth', block: 'start'});
+  };
+  btn.addEventListener('click', () => {
+    if (panel.hidden) return openForm('');
+    panel.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = 'Jetzt anmelden';
   });
+  for (const a of document.querySelectorAll('[data-distanz]'))
+    a.addEventListener('click', e => { e.preventDefault(); openForm(a.dataset.distanz); });
 
   /* Impressum / Datenschutz aufklappen */
   const openLegal = () => { const d = /^#(impressum|datenschutz)$/.test(location.hash) && $(location.hash.slice(1)); if (d) d.open = true; };

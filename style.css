@@ -89,6 +89,9 @@ nav .ig:hover{transform:rotate(-8deg) scale(1.08)}
 .dist-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
 .d{border-radius:22px;padding:22px 20px 20px;color:var(--black);border:2px solid var(--black);display:flex;flex-direction:column;gap:10px;min-height:220px}
 .d:nth-child(1){background:var(--lilac)}.d:nth-child(2){background:var(--yellow)}.d:nth-child(3){background:var(--pink);color:var(--white)}.d:nth-child(4){background:var(--lime)}
+.d{text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.d:hover{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:6px 6px 0 var(--white)}
+.d i{font-style:normal;font-weight:700;font-size:15px;align-self:flex-start;background:var(--black);color:var(--white);padding:6px 14px;border-radius:999px;margin-top:6px}
 .d small{font-weight:700;font-size:14px}
 .d b{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(40px,4.6vw,64px);line-height:.9;letter-spacing:-.03em;margin-top:auto;text-transform:uppercase}
 .d span{font-weight:600}
