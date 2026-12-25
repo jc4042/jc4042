@@ -4,13 +4,12 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://tally.so; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://tally.so; connect-src 'self' https://tally.so; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JC 40 42</title>
-<meta name="claude:search" content="Einseitige Event-Website für den Lauf JC 40 42 am 20. März 2027 im Raum München. Oben ein großer Countdown vor einem München-Panorama mit Alpen, daneben ein Schwarz-Weiß-Foto von Läufern, darunter Fakten, Anmeldung und die Geschichte mit einer kleinen Fotoleiste. Gestaltet minimalistisch in Schwarz, Weiß und Grau wie ein Sportplakat.">
-<meta name="description" content="JC 40 42: Vor dem 40er die vollen 42 km. Ein kostenloser, privat organisierter Marathon für alle am 20.03.2027 im Raum München.">
+<meta name="claude:search" content="Einseitige Event-Website für den Lauf JC4042 am 20. März 2027 in München mit Distanzen für Kinder, 10, 21 und 42 km. Großer Countdown vor einem München-Panorama, Laufband, Zeitplan, Anmeldung, Streckenbereich. Funky Sportdesign mit Schwarz, Weiß und Neonfarben, ähnlich moderner Lauf- und Triathlon-Eventseiten.">
+<meta name="description" content="JC4042: Marathon in München am 20.03.2027. Kids, 10 km, 21 km und 42 km. Anmeldung offen, kostenfrei.">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <nav>
@@ -18,6 +17,7 @@
     <a class="brand" href="#top"><img src="logo.jpg" alt="" width="40" height="40"><span>JC4042</span></a>
     <ul>
       <li class="opt"><a href="#event">Event</a></li>
+      <li class="opt"><a href="#zeitplan">Zeitplan</a></li>
       <li class="opt"><a href="#strecke">Strecke</a></li>
       <li class="opt"><a href="#warum">Warum?</a></li>
       <li><a href="ergebnisse.html">Ergebnisse</a></li>
@@ -27,56 +27,96 @@
   </div>
 </nav>
 
-<!-- ===== 1 Countdown ===== -->
+<!-- ===== Countdown ===== -->
 <header class="hero" id="top">
   <div class="wrap">
-    <div>
-      <p class="meta"><span class="tag">Marathon in München</span><b>Samstag, 20. März 2027</b></p>
+    <span class="badge">Sa · 20.03.2027</span>
+    <h1>Marathon in München</h1>
+    <div class="count">
       <p class="days" id="cd-d">93</p>
-      <p class="days-label" id="cd-label">Tage bis zum Start</p>
-      <div class="clock" aria-label="Restzeit">
-        <div><strong id="cd-h">00</strong><span>Stunden</span></div>
-        <div><strong id="cd-m">00</strong><span>Minuten</span></div>
-        <div><strong id="cd-s">00</strong><span>Sekunden</span></div>
+      <div class="rest">
+        <p class="days-label" id="cd-label">Tage bis zum Start</p>
+        <div class="clock" aria-label="Restzeit">
+          <div><strong id="cd-h">00</strong><span>Std</span></div>
+          <div><strong id="cd-m">00</strong><span>Min</span></div>
+          <div><strong id="cd-s">00</strong><span>Sek</span></div>
+        </div>
       </div>
-      <h1>Vor dem 40er die vollen 42 km.</h1>
-      <ul class="points"><li>Anmeldung offen</li><li>Kostenfrei</li><li>Familienfreundlich</li></ul>
-      <div class="ctas"><a class="btn" href="#anmeldung">Jetzt anmelden</a><a class="btn ghost" href="#warum">Warum?</a></div>
     </div>
-    <figure class="runner"><img src="img/laeufer.jpg" width="1000" height="1250" alt="Schwarz-weißes Foto: Läufer im harten Gegenlicht auf einer Straße"></figure>
+    <ul class="chips"><li>Anmeldung offen</li><li>Kostenfrei</li><li>Familienfreundlich</li></ul>
+    <div class="ctas"><a class="btn" href="#anmeldung">Jetzt anmelden</a><a class="btn ghost" href="#distanzen">Distanzen</a></div>
   </div>
 </header>
+<div class="ticker" aria-hidden="true"><div><span>Kids</span><span>✦</span><span>10 km</span><span>✦</span><span>21 km</span><span>✦</span><span>42 km</span><span>✦</span><span>Anmeldung offen</span><span>✦</span><span>Kostenfrei</span><span>✦</span><span>20.03.2027</span><span>✦</span> <span>Kids</span><span>✦</span><span>10 km</span><span>✦</span><span>21 km</span><span>✦</span><span>42 km</span><span>✦</span><span>Anmeldung offen</span><span>✦</span><span>Kostenfrei</span><span>✦</span><span>20.03.2027</span><span>✦</span> <span>Kids</span><span>✦</span><span>10 km</span><span>✦</span><span>21 km</span><span>✦</span><span>42 km</span><span>✦</span><span>Anmeldung offen</span><span>✦</span><span>Kostenfrei</span><span>✦</span><span>20.03.2027</span><span>✦</span> <span>Kids</span><span>✦</span><span>10 km</span><span>✦</span><span>21 km</span><span>✦</span><span>42 km</span><span>✦</span><span>Anmeldung offen</span><span>✦</span><span>Kostenfrei</span><span>✦</span><span>20.03.2027</span><span>✦</span></div></div>
 
-<!-- ===== 2 Fakten ===== -->
-<section class="band facts" id="event">
+<!-- ===== Infos ===== -->
+<section class="band infos" id="event">
   <div class="wrap">
     <div>
-    <p class="kicker">Infos zum Marathon</p>
-    <h2>Das Wichtigste auf einen Blick.</h2>
-    <dl class="facts-grid">
-      <div class="fact"><dt>Datum</dt><dd>20.03.2027</dd><small>Samstag. Startzeit folgt.</small></div>
-      <div class="fact"><dt>Start</dt><dd>Raum München</dd><small>Voraussichtlich Ottobrunn. Genauer Ort folgt.</small></div>
-      <div class="fact"><dt>Strecke</dt><dd>42 km</dd><small>Volle Marathondistanz. Streckenverlauf folgt.</small></div>
-      <div class="fact accent"><dt>Teilnahme</dt><dd>Kostenlos</dd><small>Für alle Altersgruppen, familienfreundlich.</small></div>
-    </dl>
+      <p class="kicker">Infos zum Marathon</p>
+      <h2>Das Wichtigste auf einen Blick.</h2>
+      <dl class="facts-grid">
+        <div class="fact"><dt>Datum</dt><dd>20.03.2027</dd><small>Samstag. Startzeiten folgen.</small></div>
+        <div class="fact"><dt>Start</dt><dd>München</dd><small>Voraussichtlich Ottobrunn. Genauer Ort wird bekannt gegeben.</small></div>
+        <div class="fact"><dt>Distanzen</dt><dd>Kids · 10 · 21 · 42 km</dd><small>Bei der Anmeldung wählbar.</small></div>
+        <div class="fact"><dt>Teilnahme</dt><dd>Kostenlos</dd><small>Für alle Altersgruppen, familienfreundlich.</small></div>
+      </dl>
     </div>
     <figure><img src="img/laeuferin.jpg" width="900" height="1350" loading="lazy" alt="Schwarz-weißes Foto: Läuferin mit Startnummer in voller Bewegung"></figure>
   </div>
 </section>
 
-<!-- ===== 3 Anmeldung ===== -->
+<!-- ===== Distanzen ===== -->
+<section class="band dist" id="distanzen">
+  <div class="wrap">
+    <p class="kicker">Distanzen</p>
+    <h2>Wähl dein Level.</h2>
+    <div class="dist-grid">
+      <div class="d"><small>Kinderlauf</small><b>Kids</b><span>Distanz wird bekannt gegeben</span></div>
+      <div class="d"><small>Lauf</small><b>10 km</b></div>
+      <div class="d"><small>Halbmarathon</small><b>21 km</b></div>
+      <div class="d"><small>Marathon</small><b>42 km</b></div>
+    </div>
+    <p class="note">Deine Distanz wählst du bei der Anmeldung.</p>
+  </div>
+</section>
+
+<!-- ===== Zeitplan ===== -->
+<section class="band plan" id="zeitplan">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">Samstag, 20.03.2027</p><h2>Zeitplan.</h2></div>
+      <p>Änderungen vorbehalten. Weitere Programmpunkte werden geplant.</p>
+    </div>
+    <!-- ZEITPLAN: Uhrzeiten und Programmpunkte hier eintragen, sobald sie feststehen. -->
+    <div class="table-box">
+      <p class="day-title">Renntag</p>
+      <table>
+        <thead><tr><th>Uhrzeit</th><th>Programmpunkt</th></tr></thead>
+        <tbody>
+          <tr><td class="time">wird bekannt gegeben</td><td>Start Kinderlauf <span class="tag l">Kids</span></td></tr>
+          <tr><td class="time">wird bekannt gegeben</td><td>Start 10 km <span class="tag y">10</span></td></tr>
+          <tr><td class="time">wird bekannt gegeben</td><td>Start Halbmarathon <span class="tag p">21</span></td></tr>
+          <tr><td class="time">wird bekannt gegeben</td><td>Start Marathon <span class="tag g">42</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Anmeldung ===== -->
 <section class="band signup" id="anmeldung">
   <div class="wrap">
     <div>
       <p class="kicker">Anmeldung</p>
       <h2>Sei am Start.</h2>
-      <p class="mt">Melde dich kostenlos an. Wir halten dich per E-Mail zu Strecke und Startzeit auf dem Laufenden.</p>
-      <p>Fragen? Schreib uns an <a href="mailto:jc4042@outlook.com">jc4042@outlook.com</a></p>
+      <p class="mt">Kostenlos anmelden und Distanz wählen. Infos zu Strecke und Startzeit bekommst du per E-Mail.</p>
+      <p>Fragen? <a href="mailto:jc4042@outlook.com">jc4042@outlook.com</a></p>
     </div>
     <div class="card">
-      <ul><li>Teilnahme kostenlos</li><li>Offen für alle</li><li>20. März 2027, Raum München</li></ul>
+      <ul><li>Kostenlos</li><li>Kids, 10 km, 21 km oder 42 km</li><li>20. März 2027, München</li></ul>
       <button class="btn dark" id="signup" type="button" aria-expanded="false" aria-controls="form-panel">Jetzt anmelden</button>
-      <small>Name, Alter beim Start und E-Mail. Dauert eine Minute.</small>
+      <small>Name, Alter beim Start, E-Mail und Distanz. Dauert eine Minute.</small>
     </div>
   </div>
   <div class="wrap panel" id="form-panel" hidden>
@@ -91,47 +131,30 @@
 <section class="band route" id="strecke">
   <div class="wrap">
     <div class="head">
-      <div><p class="kicker">Strecke</p><h2>Die 42 km.</h2></div>
-      <p>Den genauen Streckenverlauf geben wir hier und auf Instagram bekannt.</p>
+      <div><p class="kicker">Strecke</p><h2>Die Strecken.</h2></div>
+      <p>Die Streckenverläufe für alle Distanzen werden bekannt gegeben.</p>
     </div>
-    <!-- STRECKE: Sobald die Karte steht, hier die Karte einbinden (z. B. ein iframe) und in der
+    <!-- STRECKE: Sobald die Karten stehen, hier einbinden (z. B. ein iframe) und in der
          Content-Security-Policy oben bei frame-src die Adresse des Kartendienstes ergänzen. -->
     <div class="map">
-      <div class="soon">
-        <p class="display">Strecke folgt.</p>
-        <p>Die Karte mit dem kompletten Streckenverlauf erscheint hier, sobald sie feststeht.</p>
+      <span class="sticker">Start voraussichtlich Ottobrunn</span>
+      <div>
+        <p class="display">Wird geplant.</p>
+        <p>Karten für Kids, 10 km, 21 km und 42 km folgen hier.</p>
       </div>
     </div>
-    <div class="route-facts"><div>Start <span>voraussichtlich Ottobrunn</span></div><div>Distanz <span>42 km</span></div><div>Datum <span>20. März 2027</span></div></div>
   </div>
 </section>
 
-<!-- ===== 4 Warum? ===== -->
+<!-- ===== Warum? (Platzhalter, wird später gestaltet) ===== -->
 <section class="band why" id="warum">
   <div class="wrap">
-    <div class="cols">
-      <div>
-        <p class="kicker">Warum?</p>
-        <h2>Ein Versprechen an sich selbst.</h2>
-        <p class="big">Vor seinem 40. Geburtstag will Josef einmal die vollen 42 km laufen.</p>
-      </div>
-      <div>
-        <p>JC für Josefs Initialen, 40 für den Geburtstag, 42 für die Kilometer.</p>
-        <p>Aus einer Idee unter Freunden wird ein Lauf für alle. Für alle, die sich vor dem 30., 40. oder 50. noch einmal etwas beweisen wollen, und für alle, die einfach dabei sein möchten. Egal wie alt, egal wie schnell.</p>
-        <div class="ages" aria-label="Runde Geburtstage"><span>30</span><span>40</span><span>50</span></div>
-        <p>Das Event ist privat organisiert und ohne Startgebühr.</p>
-        <ul class="team">
-          <li>Josef <span>· der Grund für alles</span></li>
-          <li>Max</li><li>Stefan</li><li>Christoph</li>
-        </ul>
-      </div>
-    </div>
+    <h2>Warum?</h2>
+    <p>Folgt in Kürze.</p>
     <div class="photos">
-      <figure class="wide"><img src="img/team-stadion.jpg" width="1448" height="1086" loading="lazy" alt="Die vier Organisatoren von JC4042 gemeinsam im Fußballstadion"></figure>
-      <figure><img src="img/training-21km.jpg" width="619" height="1100" loading="lazy" alt="Zwei Läufer nach 21 Kilometern an einem nebligen Morgen bei Hohenbrunn"></figure>
-      <figure><img src="img/training-14km.jpg" width="619" height="1100" loading="lazy" alt="Zwei Läufer bei einem 14-Kilometer-Lauf auf einem Feldweg im Winter"></figure>
-      <figure class="top"><img src="img/portrait-1.jpg" width="825" height="1100" loading="lazy" alt="Porträt eines Organisators am Abend in der Stadt"></figure>
-      <figure class="crop"><img src="img/portrait-2.jpg" width="1200" height="800" loading="lazy" alt="Porträt eines Organisators im schwarzen Laufshirt"></figure>
+      <figure><img src="img/team-stadion.jpg" width="1448" height="1086" loading="lazy" alt="Das Organisationsteam gemeinsam im Fußballstadion"></figure>
+      <figure><img src="img/training-21km.jpg" width="619" height="1100" loading="lazy" alt="Zwei Läufer nach 21 Kilometern an einem nebligen Morgen"></figure>
+      <figure><img src="img/training-14km.jpg" width="619" height="1100" loading="lazy" alt="Zwei Läufer bei einem 14-Kilometer-Lauf im Winter"></figure>
     </div>
   </div>
 </section>
@@ -159,7 +182,7 @@
         <h3>3. Hosting</h3>
         <p>Die Website liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, um die Seite auszuliefern und abzusichern. Dabei können Daten in die USA übertragen werden. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren Website (Art. 6 Abs. 1 lit. f DSGVO). Details: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
         <h3>4. Anmeldung</h3>
-        <p>Für die Anmeldung nutzen wir Tally (Tally BV, Belgien). Tally speichert die Daten nach eigenen Angaben in der EU. Das Formular wird erst geladen, wenn du auf „Jetzt anmelden“ klickst. Wir erheben Name, Alter beim Start und E-Mail-Adresse, um Teilnehmende zu planen und dich über das Event zu informieren. Über neue Anmeldungen werden wir per E-Mail benachrichtigt. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit per E-Mail an uns widerrufen. Bei Kindern und Jugendlichen unter 16 Jahren muss ein Elternteil zustimmen. Details: <a href="https://tally.so/help/gdpr" target="_blank" rel="noopener">Tally und DSGVO</a>.</p>
+        <p>Für die Anmeldung nutzen wir Tally (Tally BV, Belgien). Tally speichert die Daten nach eigenen Angaben in der EU. Das Formular wird erst geladen, wenn du auf „Jetzt anmelden“ klickst. Wir erheben Name, Alter beim Start, E-Mail-Adresse und die gewählte Distanz, um Teilnehmende zu planen und dich über das Event zu informieren. Über neue Anmeldungen werden wir per E-Mail benachrichtigt. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit per E-Mail an uns widerrufen. Bei Kindern und Jugendlichen unter 16 Jahren muss ein Elternteil zustimmen. Details: <a href="https://tally.so/help/gdpr" target="_blank" rel="noopener">Tally und DSGVO</a>.</p>
         <h3>5. Speicherdauer</h3>
         <p>Alle Anmeldedaten löschen wir nach Abschluss des Events. Wenn du deine Einwilligung vorher widerrufst, löschen wir deine Daten sofort.</p>
         <h3>6. Deine Rechte</h3>
@@ -168,8 +191,8 @@
         <p>Auf dieser Seite gibt es nur einen einfachen Link zu Instagram. Daten werden erst übertragen, wenn du den Link anklickst.</p>
       </div>
     </details></div>
-    <p class="copy">© 2027 JC4042 · Privat organisierter Lauf im Raum München</p>
-    <p class="credit">Fotos: Nicolas Gormer, Jeffrey Blum und Mathias Reding auf <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+    <p class="copy">© 2027 JC4042 · Privat organisierter Lauf in München</p>
+    <p class="credit">Fotos: Nicolas Gormer und Mathias Reding auf <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
   </div>
 </footer>
 
@@ -177,6 +200,6 @@
   PFLEGE: Texte stehen direkt hier im HTML, das Design in style.css.
   Countdown und Anmeldeformular (TALLY_ID): main.js. Ergebnisse: ergebnisse.js.
 -->
-<script src="main.js?v=9"></script>
+<script src="main.js?v=10"></script>
 </body>
 </html>
