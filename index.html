@@ -9,7 +9,7 @@
 <meta name="claude:search" content="Einseitige Event-Website für den Lauf JC4042 am 20. März 2027 in München mit Distanzen für Kinder, 10, 21 und 42 km. Großer Countdown vor einem München-Panorama, Laufband, Zeitplan, Anmeldung, Streckenbereich. Funky Sportdesign mit Schwarz, Weiß und Neonfarben, ähnlich moderner Lauf- und Triathlon-Eventseiten.">
 <meta name="description" content="JC4042: Marathon in München am 20.03.2027. Kids, 10 km, 21 km und 42 km. Anmeldung offen, kostenfrei.">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <nav>
@@ -43,7 +43,7 @@
         </div>
       </div>
     </div>
-    <ul class="chips"><li>Anmeldung offen</li><li>Kostenfrei</li><li>Familienfreundlich</li></ul>
+    <ul class="chips"><li>Anmeldung offen</li><li>Kostenfrei</li></ul>
     <div class="ctas"><a class="btn" href="#anmeldung">Jetzt anmelden</a><a class="btn ghost" href="#distanzen">Distanzen</a></div>
   </div>
 </header>
@@ -58,8 +58,8 @@
       <dl class="facts-grid">
         <div class="fact"><dt>Datum</dt><dd>20.03.2027</dd><small>Samstag. Startzeiten folgen.</small></div>
         <div class="fact"><dt>Start</dt><dd>München</dd><small>Voraussichtlich Ottobrunn. Genauer Ort wird bekannt gegeben.</small></div>
-        <div class="fact"><dt>Distanzen</dt><dd>Kids · 10 · 21 · 42 km</dd><small>Bei der Anmeldung wählbar.</small></div>
-        <div class="fact"><dt>Teilnahme</dt><dd>Kostenlos</dd><small>Für alle Altersgruppen, familienfreundlich.</small></div>
+        <div class="fact"><dt>Distanzen</dt><dd>Kids · 10 · 21 · 42 km</dd></div>
+        <div class="fact"><dt>Teilnahme</dt><dd>Kostenlos</dd></div>
       </dl>
     </div>
     <figure><img src="img/laeuferin.jpg" width="900" height="1350" loading="lazy" alt="Schwarz-weißes Foto: Läuferin mit Startnummer in voller Bewegung"></figure>
@@ -69,15 +69,36 @@
 <!-- ===== Distanzen ===== -->
 <section class="band dist" id="distanzen">
   <div class="wrap">
-    <p class="kicker">Distanzen</p>
-    <h2>Wähl dein Level.</h2>
+        <h2>Deine Distanz</h2>
     <div class="dist-grid">
       <div class="d"><small>Kinderlauf</small><b>Kids</b><span>Distanz wird bekannt gegeben</span></div>
       <div class="d"><small>Lauf</small><b>10 km</b></div>
       <div class="d"><small>Halbmarathon</small><b>21 km</b></div>
       <div class="d"><small>Marathon</small><b>42 km</b></div>
     </div>
-    <p class="note">Deine Distanz wählst du bei der Anmeldung.</p>
+      </div>
+</section>
+
+<!-- ===== Anmeldung ===== -->
+<section class="band signup" id="anmeldung">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Anmeldung</p>
+      <h2>Sei am Start.</h2>
+      <p class="mt">Infos zu Strecke und Startzeit bekommst du per E-Mail.</p>
+      <p>Fragen? <a href="mailto:jc4042@outlook.com">jc4042@outlook.com</a></p>
+    </div>
+    <div class="card">
+      <ul><li>Kostenlos</li><li>Kids, 10 km, 21 km oder 42 km</li><li>20. März 2027, München</li></ul>
+      <button class="btn dark" id="signup" type="button" aria-expanded="false" aria-controls="form-panel">Jetzt anmelden</button>
+      <small>Name, Alter beim Start, E-Mail und Distanz. Dauert eine Minute.</small>
+    </div>
+  </div>
+  <div class="wrap panel" id="form-panel" hidden>
+    <div class="form-box">
+      <div id="form-slot"></div>
+      <p class="hint"><b>Deine Daten sind sicher.</b> Wir nutzen sie nur, um den Lauf zu organisieren und dich über das Event zu informieren. Wir geben nichts weiter und löschen alle Anmeldedaten nach dem Event. Unter 16? Dann bitte zusammen mit deinen Eltern anmelden. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -86,7 +107,6 @@
   <div class="wrap">
     <div class="head">
       <div><p class="kicker">Samstag, 20.03.2027</p><h2>Zeitplan.</h2></div>
-      <p>Änderungen vorbehalten. Weitere Programmpunkte werden geplant.</p>
     </div>
     <!-- ZEITPLAN: Uhrzeiten und Programmpunkte hier eintragen, sobald sie feststehen. -->
     <div class="table-box">
@@ -100,29 +120,6 @@
           <tr><td class="time">wird bekannt gegeben</td><td>Start Marathon <span class="tag g">42</span></td></tr>
         </tbody>
       </table>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Anmeldung ===== -->
-<section class="band signup" id="anmeldung">
-  <div class="wrap">
-    <div>
-      <p class="kicker">Anmeldung</p>
-      <h2>Sei am Start.</h2>
-      <p class="mt">Kostenlos anmelden und Distanz wählen. Infos zu Strecke und Startzeit bekommst du per E-Mail.</p>
-      <p>Fragen? <a href="mailto:jc4042@outlook.com">jc4042@outlook.com</a></p>
-    </div>
-    <div class="card">
-      <ul><li>Kostenlos</li><li>Kids, 10 km, 21 km oder 42 km</li><li>20. März 2027, München</li></ul>
-      <button class="btn dark" id="signup" type="button" aria-expanded="false" aria-controls="form-panel">Jetzt anmelden</button>
-      <small>Name, Alter beim Start, E-Mail und Distanz. Dauert eine Minute.</small>
-    </div>
-  </div>
-  <div class="wrap panel" id="form-panel" hidden>
-    <div class="form-box">
-      <div id="form-slot"></div>
-      <p class="hint"><b>Deine Daten sind sicher.</b> Wir nutzen sie nur, um den Lauf zu organisieren und dich über das Event zu informieren. Wir geben nichts weiter und löschen alle Anmeldedaten nach dem Event. Unter 16? Dann bitte zusammen mit deinen Eltern anmelden. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
     </div>
   </div>
 </section>
@@ -200,6 +197,6 @@
   PFLEGE: Texte stehen direkt hier im HTML, das Design in style.css.
   Countdown und Anmeldeformular (TALLY_ID): main.js. Ergebnisse: ergebnisse.js.
 -->
-<script src="main.js?v=10"></script>
+<script src="main.js?v=11"></script>
 </body>
 </html>
