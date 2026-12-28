@@ -104,6 +104,22 @@
   });
   const first = document.querySelector('.route-panel:not([hidden])'); if (first) loadMap(first);
 
+  /* Video stumm in Dauerschleife starten (falls Autoplay nicht greift) */
+  for (const v of document.querySelectorAll('video[autoplay]')) { v.muted = true; v.play().catch(() => {}); }
+
+  /* Warum?-Fotos groß anzeigen */
+  const lb = $('lightbox');
+  if (lb) {
+    const big = lb.querySelector('img');
+    for (const img of document.querySelectorAll('.photos img')) {
+      img.tabIndex = 0;
+      const open = () => { big.src = img.src; big.alt = img.alt; lb.showModal(); };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
+    }
+    lb.addEventListener('click', () => lb.close());
+  }
+
   /* Impressum / Datenschutz aufklappen */
   const openLegal = () => { const d = /^#(impressum|datenschutz)$/.test(location.hash) && $(location.hash.slice(1)); if (d) d.open = true; };
   addEventListener('hashchange', openLegal); openLegal();
