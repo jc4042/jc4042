@@ -9,7 +9,7 @@
 <meta name="claude:search" content="Einseitige Event-Website für den Lauf JC4042 am 20. März 2027 in München mit Distanzen für Kinder, 10, 21 und 42 km. Großer Countdown vor einem München-Panorama, Laufband, Zeitplan, Anmeldung, Streckenbereich. Funky Sportdesign mit Schwarz, Weiß und Neonfarben, ähnlich moderner Lauf- und Triathlon-Eventseiten.">
 <meta name="description" content="JC4042: Marathon in München am 20.03.2027. Kids, 10 km, 21 km und 42 km. Anmeldung offen, Teilnahme gegen Spende.">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <nav>
@@ -104,16 +104,32 @@
   <div class="wrap">
     <div class="head">
       <div><h2>Strecke</h2></div>
-      <p>Die Streckenverläufe für alle Distanzen werden bekannt gegeben.</p>
-    </div>
-    <!-- STRECKE: Sobald die Karten stehen, hier einbinden (z. B. ein iframe) und in der
-         Content-Security-Policy oben bei frame-src die Adresse des Kartendienstes ergänzen. -->
-    <div class="map">
-      <span class="sticker">Start voraussichtlich Ottobrunn</span>
-      <div>
-        <p class="display">Wird geplant.</p>
-        <p>Karten für Kids, 10 km, 21 km und 42 km folgen hier.</p>
+      <div class="route-tabs" role="tablist" aria-label="Distanz wählen">
+        <button type="button" role="tab" aria-selected="false" aria-controls="rt-kids" id="tab-kids">KIDS</button>
+        <button type="button" role="tab" aria-selected="true" aria-controls="rt-10" id="tab-10">10 km</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="rt-21" id="tab-21">21 km</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="rt-42" id="tab-42">42 km</button>
       </div>
+    </div>
+    <!-- STRECKE: Jede Karte ist eine eigene SVG-Datei in img/ (z. B. img/strecke-10km.svg),
+         die main.js in das Feld mit data-map lädt. Neue Strecke: SVG ablegen und
+         beim Panel unten data-map="img/strecke-XXkm.svg" eintragen. -->
+    <div class="route-panel" id="rt-10" role="tabpanel" aria-labelledby="tab-10">
+      <figure class="map-fig"><div class="map map-svg" data-map="img/strecke-10km.svg"></div><figcaption>Kartendaten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), über Overture Maps</figcaption></figure>
+      <dl class="route-facts">
+        <div><dt>Distanz</dt><dd>10,7 km</dd></div>
+        <div><dt>Start &amp; Ziel</dt><dd>Putzbrunn</dd><small>Rathausstraße</small></div>
+        <div><dt>Form</dt><dd>Runde</dd><small>Über Feld- und Waldwege Richtung Hohenbrunn und zurück.</small></div>
+      </dl>
+    </div>
+    <div class="route-panel" id="rt-kids" role="tabpanel" aria-labelledby="tab-kids" hidden>
+      <div class="map map-empty"><div><p class="display">Wird geplant.</p><p>Die Strecke für den Kinderlauf wird noch bekannt gegeben.</p></div></div>
+    </div>
+    <div class="route-panel" id="rt-21" role="tabpanel" aria-labelledby="tab-21" hidden>
+      <div class="map map-empty"><div><p class="display">Wird geplant.</p><p>Die 21-km-Strecke wird noch bekannt gegeben.</p></div></div>
+    </div>
+    <div class="route-panel" id="rt-42" role="tabpanel" aria-labelledby="tab-42" hidden>
+      <div class="map map-empty"><div><p class="display">Wird geplant.</p><p>Die 42-km-Strecke wird noch bekannt gegeben.</p></div></div>
     </div>
   </div>
 </section>
@@ -197,6 +213,6 @@
   PFLEGE: Texte stehen direkt hier im HTML, das Design in style.css.
   Countdown und Anmeldeformular (TALLY_ID): main.js. Ergebnisse: ergebnisse.js.
 -->
-<script src="main.js?v=14"></script>
+<script src="main.js?v=15"></script>
 </body>
 </html>

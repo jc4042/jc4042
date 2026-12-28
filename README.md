@@ -20,3 +20,9 @@ Vor dem 40er die vollen 42 km. Kostenloser Lauf am **20. März 2027** im Raum M�
 Die Distanz-Karten öffnen das Formular mit vorausgewählter Distanz (`?distanz=...` im Embed-Link).
 Dafür im Tally-Formular ein Hidden Field `distanz` anlegen und es beim Dropdown „Distanz“ unter
 „Default answer“ auswählen. Die Optionen müssen exakt heißen: `KIDS`, `10 km`, `21 km`, `42 km`.
+
+## Strecken-Karten
+Jede Strecke ist eine eigene SVG-Datei in `img/` (z. B. `img/strecke-10km.svg`). Sie wurde aus der Komoot-Tour
+und Kartendaten von OpenStreetMap (über Overture Maps) erzeugt; Farben und Schriften kommen aus `style.css`
+(Klassen `m-…`). Neue Strecke: SVG ablegen und beim passenden Panel in `index.html` `data-map="img/…svg"` setzen.
+Quellenangabe „© OpenStreetMap-Mitwirkende“ unter der Karte muss bleiben (Lizenz ODbL).

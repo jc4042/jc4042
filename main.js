@@ -48,6 +48,16 @@
   for (const a of document.querySelectorAll('[data-distanz]'))
     a.addEventListener('click', e => { e.preventDefault(); openForm(a.dataset.distanz); });
 
+  /* Strecke: Tabs und Karten (SVG aus img/ laden) */
+  const tabs = document.querySelectorAll('.route-tabs [role=tab]');
+  const loadMap = p => { const el = p.querySelector('[data-map]'); if (!el || el.dataset.done) return; el.dataset.done = '1';
+    fetch(el.dataset.map).then(r => r.ok ? r.text() : '').then(t => { if (t.trim().startsWith('<svg')) el.innerHTML = t; }); };
+  for (const t of tabs) t.addEventListener('click', () => {
+    for (const x of tabs) { const on = x === t; x.setAttribute('aria-selected', on); $(x.getAttribute('aria-controls')).hidden = !on; }
+    loadMap($(t.getAttribute('aria-controls')));
+  });
+  const first = document.querySelector('.route-panel:not([hidden])'); if (first) loadMap(first);
+
   /* Impressum / Datenschutz aufklappen */
   const openLegal = () => { const d = /^#(impressum|datenschutz)$/.test(location.hash) && $(location.hash.slice(1)); if (d) d.open = true; };
   addEventListener('hashchange', openLegal); openLegal();
