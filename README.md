@@ -26,3 +26,9 @@ Jede Strecke ist eine eigene SVG-Datei in `img/` (z. B. `img/strecke-10km.svg`).
 und Kartendaten von OpenStreetMap (über Overture Maps) erzeugt; Farben und Schriften kommen aus `style.css`
 (Klassen `m-…`). Neue Strecke: SVG ablegen und beim passenden Panel in `index.html` `data-map="img/…svg"` setzen.
 Quellenangabe „© OpenStreetMap-Mitwirkende“ unter der Karte muss bleiben (Lizenz ODbL).
+
+## Google und eigene Domain
+
+- Suchtitel, Beschreibung, Vorschaubild (img/og-bild.jpg, 1200x630) und Eventdaten (JSON-LD) stehen im `<head>` von index.html.
+- Bei eigener Domain `https://jc4042.github.io/jc4042/` überall ersetzen: index.html, ergebnisse.html, sitemap.xml, robots.txt.
+- Beim Eintragen der Domain in den GitHub-Pages-Einstellungen legt GitHub eine Datei `CNAME` auf `main` an. Diese Datei vor dem nächsten Live-Gang auch in `vorschau` übernehmen.
