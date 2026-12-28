@@ -9,7 +9,7 @@
 <meta name="claude:search" content="Einseitige Event-Website für den Lauf JC4042 am 20. März 2027 in München mit Distanzen für Kinder, 10, 21 und 42 km. Großer Countdown vor einem München-Panorama, Laufband, Zeitplan, Anmeldung, Streckenbereich. Funky Sportdesign mit Schwarz, Weiß und Neonfarben, ähnlich moderner Lauf- und Triathlon-Eventseiten.">
 <meta name="description" content="JC4042: Marathon in München am 20.03.2027. Kids, 10 km, 21 km und 42 km. Anmeldung offen, Teilnahme gegen Spende.">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 <nav>
@@ -28,8 +28,8 @@
 <!-- ===== Countdown ===== -->
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="badge">Sa · 20.03.2027</span>
-    <h1>Marathon in München</h1>
+    <div class="badges"><span class="badge">Sa · 20.03.2027</span><span class="badge loc">Hohenbrunn / Putzbrunn</span></div>
+    <h1>JC4042 in München</h1>
     <div class="count">
       <p class="days" id="cd-d">93</p>
       <div class="rest">
@@ -41,7 +41,7 @@
         </div>
       </div>
     </div>
-    <ul class="chips"><li>Anmeldung offen</li></ul>
+    <ul class="chips"><li>Marathon</li><li>Halbmarathon</li><li>10 km</li></ul>
     <div class="ctas"><a class="btn" href="#anmeldung">Jetzt anmelden</a><a class="btn ghost" href="#distanzen">Distanzen</a></div>
   </div>
 </header>
@@ -55,7 +55,7 @@
       <h2>Das Wichtigste auf einen Blick.</h2>
       <dl class="facts-grid">
         <div class="fact"><dt>Datum</dt><dd>20.03.2027</dd><small>Samstag. Startzeiten folgen.</small></div>
-        <div class="fact"><dt>Start</dt><dd>München</dd><small>Voraussichtlich Ottobrunn. Genauer Ort wird bekannt gegeben.</small></div>
+        <div class="fact"><dt>Start</dt><dd>Hohenbrunn / Putzbrunn</dd></div>
         <div class="fact"><dt>Distanzen</dt><dd>Kids · 10 · 21 · 42 km</dd></div>
         <div class="fact"><dt>Teilnahme</dt><dd>Spende</dd><small>Damit wir das Event auf die Beine stellen können, bitten wir um einen Beitrag, so wie es dir möglich ist.</small></div>
       </dl>
@@ -87,7 +87,7 @@
       <p>Fragen? <a href="mailto:jc4042@outlook.com">jc4042@outlook.com</a></p>
     </div>
     <div class="card">
-      <ul><li>Spende nach deinen Möglichkeiten</li><li>Kids, 10 km, 21 km oder 42 km</li><li>20. März 2027, München</li></ul>
+      <ul><li>Spende nach deiner Möglichkeit</li><li>Kids, 10 km, 21 km oder 42 km</li><li>20. März 2027, München</li></ul>
       <button class="btn dark" id="signup" type="button" aria-expanded="false" aria-controls="form-panel">Jetzt anmelden</button>
     </div>
   </div>
@@ -224,6 +224,6 @@
   PFLEGE: Texte stehen direkt hier im HTML, das Design in style.css.
   Countdown und Anmeldeformular (TALLY_ID): main.js. Ergebnisse: ergebnisse.js.
 -->
-<script src="main.js?v=18"></script>
+<script src="main.js?v=19"></script>
 </body>
 </html>
