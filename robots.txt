@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jc4042.github.io/jc4042/sitemap.xml
