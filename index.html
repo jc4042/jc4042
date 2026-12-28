@@ -9,7 +9,7 @@
 <meta name="claude:search" content="Einseitige Event-Website für den Lauf JC4042 am 20. März 2027 in München mit Distanzen für Kinder, 10, 21 und 42 km. Großer Countdown vor einem München-Panorama, Laufband, Zeitplan, Anmeldung, Streckenbereich. Funky Sportdesign mit Schwarz, Weiß und Neonfarben, ähnlich moderner Lauf- und Triathlon-Eventseiten.">
 <meta name="description" content="JC4042: Marathon in München am 20.03.2027. Kids, 10 km, 21 km und 42 km. Anmeldung offen, Teilnahme gegen Spende.">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <nav>
@@ -92,9 +92,19 @@
     </div>
   </div>
   <div class="wrap panel" id="form-panel" hidden>
+    <p class="step"><span>1</span> Anmelden</p>
     <div class="form-box">
       <div id="form-slot"></div>
       <p class="hint"><b>Deine Daten sind sicher.</b> Wir nutzen sie nur, um den Lauf zu organisieren und dich über das Event zu informieren. Wir geben nichts weiter und löschen alle Anmeldedaten nach dem Event. Unter 16? Dann bitte zusammen mit deinen Eltern anmelden. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
+    </div>
+    <p class="step"><span>2</span> Spende</p>
+    <div class="form-box donate">
+      <div>
+        <p>Damit wir das Event auf die Beine stellen können, bitten wir um einen Beitrag, so wie es dir möglich ist.</p>
+        <!-- SPENDE: PayPal-Link und QR-Code (img/paypal-qr.png) hier austauschen. -->
+        <a class="btn" href="https://www.paypal.com/qrcodes/p2pqrc/BNZVJQAQ2HZA2" target="_blank" rel="noopener">Mit PayPal spenden</a>
+      </div>
+      <figure><img src="img/paypal-qr.png" width="354" height="354" loading="lazy" alt="PayPal-QR-Code für deine Spende"><figcaption>Mit der Handykamera scannen</figcaption></figure>
     </div>
   </div>
 </section>
@@ -201,6 +211,8 @@
         <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerruf deiner Einwilligung. Eine E-Mail an uns genügt. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, in Bayern beim Bayerischen Landesamt für Datenschutzaufsicht.</p>
         <h3>7. Instagram</h3>
         <p>Auf dieser Seite gibt es nur einen einfachen Link zu Instagram. Daten werden erst übertragen, wenn du den Link anklickst.</p>
+        <h3>8. Spenden über PayPal</h3>
+        <p>Der Spenden-Button und der QR-Code führen zu PayPal (PayPal (Europe) S.à r.l. et Cie, S.C.A., Luxemburg). Auf dieser Seite wird nichts von PayPal geladen. Daten gehen erst an PayPal, wenn du den Button anklickst oder den Code scannst. Dort gilt die <a href="https://www.paypal.com/de/legalhub/privacy-full" target="_blank" rel="noopener">Datenschutzerklärung von PayPal</a>. Die Spende ist freiwillig und keine Bedingung für die Teilnahme.</p>
       </div>
     </details></div>
     <p class="copy">© 2027 JC4042 · Privat organisierter Lauf in München</p>
@@ -212,6 +224,6 @@
   PFLEGE: Texte stehen direkt hier im HTML, das Design in style.css.
   Countdown und Anmeldeformular (TALLY_ID): main.js. Ergebnisse: ergebnisse.js.
 -->
-<script src="main.js?v=17"></script>
+<script src="main.js?v=18"></script>
 </body>
 </html>
