@@ -48,10 +48,56 @@
   for (const a of document.querySelectorAll('[data-distanz]'))
     a.addEventListener('click', e => { e.preventDefault(); openForm(a.dataset.distanz); });
 
+  /* Karte zoomen und verschieben: Buttons, Doppelklick, Strg/Cmd + Mausrad, Ziehen, zwei Finger */
+  const zoomable = box => {
+    const svg = box.querySelector('svg'); if (!svg) return;
+    const [, , W, H] = svg.getAttribute('viewBox').split(' ').map(Number);
+    let z = 1, cx = W / 2, cy = H / 2;
+    const MAX = 6;
+    const apply = () => {
+      const w = W / z, h = H / z;
+      cx = Math.min(Math.max(cx, w / 2), W - w / 2); cy = Math.min(Math.max(cy, h / 2), H - h / 2);
+      svg.setAttribute('viewBox', `${cx - w / 2} ${cy - h / 2} ${w} ${h}`);
+      box.classList.toggle('zoomed', z > 1);
+      minus.disabled = z <= 1; plus.disabled = z >= MAX;
+    };
+    const toMap = (px, py) => { const r = svg.getBoundingClientRect(); return [cx + (px - r.left - r.width / 2) / r.width * W / z, cy + (py - r.top - r.height / 2) / r.height * H / z]; };
+    const zoomAt = (f, px, py) => {
+      const nz = Math.min(Math.max(z * f, 1), MAX); if (nz === z) return;
+      if (px != null) { const [mx, my] = toMap(px, py); cx = mx - (mx - cx) * z / nz; cy = my - (my - cy) * z / nz; }
+      z = nz; apply();
+    };
+    const ui = document.createElement('div'); ui.className = 'map-zoom';
+    ui.innerHTML = '<button type="button" aria-label="Hineinzoomen">+</button><button type="button" aria-label="Herauszoomen">−</button><button type="button" aria-label="Ganze Strecke zeigen">⤢</button>';
+    const [plus, minus, reset] = ui.querySelectorAll('button');
+    plus.addEventListener('click', () => zoomAt(1.6));
+    minus.addEventListener('click', () => zoomAt(1 / 1.6));
+    reset.addEventListener('click', () => { z = 1; apply(); });
+    box.append(ui);
+    svg.addEventListener('dblclick', e => { e.preventDefault(); zoomAt(1.8, e.clientX, e.clientY); });
+    svg.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, e.clientX, e.clientY); }, {passive: false});
+    const pts = new Map(); let last = null, lastDist = 0;
+    svg.addEventListener('pointerdown', e => { pts.set(e.pointerId, e); svg.setPointerCapture(e.pointerId); last = e; });
+    svg.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, e);
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()]; const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+        if (lastDist) zoomAt(d / lastDist, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+        lastDist = d; return;
+      }
+      if (z > 1 && last) { const r = svg.getBoundingClientRect(); cx -= (e.clientX - last.clientX) / r.width * W / z; cy -= (e.clientY - last.clientY) / r.height * H / z; apply(); }
+      last = e;
+    });
+    const up = e => { pts.delete(e.pointerId); if (pts.size < 2) lastDist = 0; last = pts.size ? [...pts.values()][0] : null; };
+    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+    apply();
+  };
+
   /* Strecke: Tabs und Karten (SVG aus img/ laden) */
   const tabs = document.querySelectorAll('.route-tabs [role=tab]');
   const loadMap = p => { const el = p.querySelector('[data-map]'); if (!el || el.dataset.done) return; el.dataset.done = '1';
-    fetch(el.dataset.map).then(r => r.ok ? r.text() : '').then(t => { if (t.trim().startsWith('<svg')) el.innerHTML = t; }); };
+    fetch(el.dataset.map).then(r => r.ok ? r.text() : '').then(t => { if (t.trim().startsWith('<svg')) { el.innerHTML = t; zoomable(el); } }); };
   for (const t of tabs) t.addEventListener('click', () => {
     for (const x of tabs) { const on = x === t; x.setAttribute('aria-selected', on); $(x.getAttribute('aria-controls')).hidden = !on; }
     loadMap($(t.getAttribute('aria-controls')));
