@@ -239,3 +239,6 @@ footer .copy{margin:24px 0 0;font-size:14px}
 footer .credit{margin:6px 0 0;font-size:13px}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.ticker div{animation:none}}
+
+/* Gesamtgröße auf Desktop: entspricht 85 % Browser-Zoom */
+@media(min-width:768px){html{zoom:.85}}
