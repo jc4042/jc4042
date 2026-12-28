@@ -97,7 +97,7 @@
   /* Strecke: Tabs und Karten (SVG aus img/ laden) */
   const tabs = document.querySelectorAll('.route-tabs [role=tab]');
   const loadMap = p => { const el = p.querySelector('[data-map]'); if (!el || el.dataset.done) return; el.dataset.done = '1';
-    fetch(el.dataset.map).then(r => r.ok ? r.text() : '').then(t => { if (t.trim().startsWith('<svg')) { el.innerHTML = t; zoomable(el); } }); };
+    fetch(el.dataset.map).then(r => r.ok ? r.text() : '').then(t => { if (!t.trim().startsWith('<svg')) return; if (el.dataset.id) t = t.replace(/s10-|map10-t/g, x => x + el.dataset.id + '-'); el.insertAdjacentHTML('afterbegin', t); zoomable(el); }); };
   for (const t of tabs) t.addEventListener('click', () => {
     for (const x of tabs) { const on = x === t; x.setAttribute('aria-selected', on); $(x.getAttribute('aria-controls')).hidden = !on; }
     loadMap($(t.getAttribute('aria-controls')));
