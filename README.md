@@ -1,6 +1,6 @@
 # JC4042 Marathon
 
-🌐 Website: https://jc4042.github.io/jc4042/
+🌐 Website: https://jc4042.de/
 📸 Instagram: [@jc40.42](https://www.instagram.com/jc40.42/)
 ✉️ jc4042@outlook.com
 
@@ -28,5 +28,5 @@ Quellenangabe „© OpenStreetMap-Mitwirkende“ unter der Karte muss bleiben (L
 ## Google und eigene Domain
 
 - Suchtitel, Beschreibung, Vorschaubild (img/og-bild.jpg, 1200x630) und Eventdaten (JSON-LD) stehen im `<head>` von index.html.
-- Bei eigener Domain `https://jc4042.github.io/jc4042/` überall ersetzen: index.html, ergebnisse.html, sitemap.xml, robots.txt.
+- Adresse ist `https://jc4042.de/` (eigene Domain, bei INWX). Bei Änderung überall ersetzen: index.html, ergebnisse.html, sitemap.xml, robots.txt.
 - Beim Eintragen der Domain in den GitHub-Pages-Einstellungen legt GitHub eine Datei `CNAME` auf `main` an. Diese Datei vor dem nächsten Live-Gang auch in `vorschau` übernehmen.
